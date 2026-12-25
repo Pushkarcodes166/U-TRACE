@@ -1,0 +1,53 @@
+{
+  "dataset_version": "utrace_weaklabel_v3_city",
+  "created": "2026-12-12",
+  "source": "Sentinel-2 L2A via AWS Earth Search STAC (open, no credentials)",
+  "city_bbox": [
+    72.77,
+    18.87,
+    73.02,
+    19.28
+  ],
+  "grid_cells": 30,
+  "cells_ok": 30,
+  "cells_failed": 0,
+  "cells_empty": 0,
+  "per_cell_sample_cap": 240,
+  "period": [
+    "2025-01-01",
+    "2025-03-31"
+  ],
+  "features": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "NDVI",
+    "NDWI",
+    "NDBI"
+  ],
+  "classes": {
+    "1": "Built-up",
+    "2": "Road",
+    "3": "Railway",
+    "4": "Vegetation/Open Area",
+    "5": "Water"
+  },
+  "label_rule": "utm_weak_rule_v1 (rail 22m > road 18m > NDWI > NDVI/NDBI)",
+  "label_is_verified_truth": false,
+  "rows_total": 6197,
+  "class_totals": {
+    "Built-up": 1171,
+    "Road": 488,
+    "Railway": 240,
+    "Vegetation/Open Area": 1267,
+    "Water": 3031
+  },
+  "spatial_groups": 30,
+  "resume_supported": true,
+  "limitations": [
+    "Labels are weak proxies (OSM buffers + spectral thresholds), not field truth.",
+    "10 m pixels cannot resolve individual buildings or separate narrow rail corridors.",
+    "Sampling is random within valid pixels, so class proportions reflect area not importance."
+  ]
+}

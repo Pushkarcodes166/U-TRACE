@@ -1,0 +1,980 @@
+{
+  "version_tag": "v2.0.0-weaklabel",
+  "created": "2026-12-12T15:08:53",
+  "algorithm": "random_forest",
+  "algorithm_display": "Random Forest",
+  "artifact_path": "/home/user/utrace/backend/artifacts/models/v2.0.0-weaklabel/model.joblib",
+  "features": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "NDVI",
+    "NDWI",
+    "NDBI"
+  ],
+  "class_mapping": {
+    "1": "Built-up",
+    "2": "Road",
+    "3": "Railway",
+    "4": "Vegetation/Open Area",
+    "5": "Water"
+  },
+  "training_dataset": "/home/user/utrace/backend/artifacts/landuse/utrace_weaklabel_v2_dataset/samples.csv",
+  "training_rows": 4068,
+  "validation_rows": 451,
+  "holdout_spatial_groups": [
+    16,
+    17
+  ],
+  "split_strategy": "spatial (whole training areas held out; no random pixel split)",
+  "is_proxy_label": true,
+  "metrics_spatial_holdout": {
+    "accuracy": 0.8803,
+    "precision_macro": 0.719,
+    "recall_macro": 0.7318,
+    "macro_f1": 0.7132,
+    "weighted_f1": 0.8605,
+    "cohen_kappa": 0.8037,
+    "per_class": {
+      "1": {
+        "name": "Built-up",
+        "precision": 0.7521,
+        "recall": 0.9579,
+        "f1": 0.8426,
+        "support": 95
+      },
+      "2": {
+        "name": "Road",
+        "precision": 0.8,
+        "recall": 0.6667,
+        "f1": 0.7273,
+        "support": 72
+      },
+      "3": {
+        "name": "Railway",
+        "precision": 0.1667,
+        "recall": 0.0385,
+        "f1": 0.0625,
+        "support": 26
+      },
+      "4": {
+        "name": "Vegetation/Open Area",
+        "precision": 0.9764,
+        "recall": 0.996,
+        "f1": 0.9861,
+        "support": 249
+      },
+      "5": {
+        "name": "Water",
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "support": 9
+      }
+    },
+    "confusion_matrix": [
+      [
+        91,
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        20,
+        48,
+        4,
+        0,
+        0
+      ],
+      [
+        10,
+        9,
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        248,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "labels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "metrics_training": {
+    "accuracy": 0.9988,
+    "precision_macro": 0.9989,
+    "recall_macro": 0.9969,
+    "macro_f1": 0.9979,
+    "weighted_f1": 0.9988,
+    "cohen_kappa": 0.9983,
+    "per_class": {
+      "1": {
+        "name": "Built-up",
+        "precision": 0.9943,
+        "recall": 1.0,
+        "f1": 0.9971,
+        "support": 865
+      },
+      "2": {
+        "name": "Road",
+        "precision": 1.0,
+        "recall": 0.9845,
+        "f1": 0.9922,
+        "support": 322
+      },
+      "3": {
+        "name": "Railway",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 171
+      },
+      "4": {
+        "name": "Vegetation/Open Area",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1496
+      },
+      "5": {
+        "name": "Water",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1214
+      }
+    },
+    "confusion_matrix": [
+      [
+        865,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        317,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        171,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1496,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1214
+      ]
+    ],
+    "labels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "candidate_comparison": {
+    "random_forest": {
+      "accuracy": 0.8803,
+      "precision_macro": 0.719,
+      "recall_macro": 0.7318,
+      "macro_f1": 0.7132,
+      "weighted_f1": 0.8605,
+      "cohen_kappa": 0.8037,
+      "per_class": {
+        "1": {
+          "name": "Built-up",
+          "precision": 0.7521,
+          "recall": 0.9579,
+          "f1": 0.8426,
+          "support": 95
+        },
+        "2": {
+          "name": "Road",
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 72
+        },
+        "3": {
+          "name": "Railway",
+          "precision": 0.1667,
+          "recall": 0.0385,
+          "f1": 0.0625,
+          "support": 26
+        },
+        "4": {
+          "name": "Vegetation/Open Area",
+          "precision": 0.9764,
+          "recall": 0.996,
+          "f1": 0.9861,
+          "support": 249
+        },
+        "5": {
+          "name": "Water",
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          91,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          20,
+          48,
+          4,
+          0,
+          0
+        ],
+        [
+          10,
+          9,
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          248,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "gradient_boosting": {
+      "accuracy": 0.8736,
+      "precision_macro": 0.7092,
+      "recall_macro": 0.7234,
+      "macro_f1": 0.7067,
+      "weighted_f1": 0.8561,
+      "cohen_kappa": 0.7934,
+      "per_class": {
+        "1": {
+          "name": "Built-up",
+          "precision": 0.752,
+          "recall": 0.9895,
+          "f1": 0.8545,
+          "support": 95
+        },
+        "2": {
+          "name": "Road",
+          "precision": 0.8269,
+          "recall": 0.5972,
+          "f1": 0.6935,
+          "support": 72
+        },
+        "3": {
+          "name": "Railway",
+          "precision": 0.0909,
+          "recall": 0.0385,
+          "f1": 0.0541,
+          "support": 26
+        },
+        "4": {
+          "name": "Vegetation/Open Area",
+          "precision": 0.9763,
+          "recall": 0.992,
+          "f1": 0.9841,
+          "support": 249
+        },
+        "5": {
+          "name": "Water",
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          94,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          21,
+          43,
+          8,
+          0,
+          0
+        ],
+        [
+          10,
+          9,
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          247,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "svm_rbf": {
+      "accuracy": 0.8692,
+      "precision_macro": 0.6982,
+      "recall_macro": 0.7083,
+      "macro_f1": 0.692,
+      "weighted_f1": 0.8388,
+      "cohen_kappa": 0.7826,
+      "per_class": {
+        "1": {
+          "name": "Built-up",
+          "precision": 0.7037,
+          "recall": 1.0,
+          "f1": 0.8261,
+          "support": 95
+        },
+        "2": {
+          "name": "Road",
+          "precision": 0.8298,
+          "recall": 0.5417,
+          "f1": 0.6555,
+          "support": 72
+        },
+        "3": {
+          "name": "Railway",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        },
+        "4": {
+          "name": "Vegetation/Open Area",
+          "precision": 0.9577,
+          "recall": 1.0,
+          "f1": 0.9784,
+          "support": 249
+        },
+        "5": {
+          "name": "Water",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          95,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          39,
+          0,
+          5,
+          0
+        ],
+        [
+          12,
+          8,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          249,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "decision_tree": {
+      "accuracy": 0.7938,
+      "precision_macro": 0.6798,
+      "recall_macro": 0.6882,
+      "macro_f1": 0.6816,
+      "weighted_f1": 0.8113,
+      "cohen_kappa": 0.6783,
+      "per_class": {
+        "1": {
+          "name": "Built-up",
+          "precision": 0.7629,
+          "recall": 0.7789,
+          "f1": 0.7708,
+          "support": 95
+        },
+        "2": {
+          "name": "Road",
+          "precision": 0.697,
+          "recall": 0.6389,
+          "f1": 0.6667,
+          "support": 72
+        },
+        "3": {
+          "name": "Railway",
+          "precision": 0.0652,
+          "recall": 0.1154,
+          "f1": 0.0833,
+          "support": 26
+        },
+        "4": {
+          "name": "Vegetation/Open Area",
+          "precision": 0.9741,
+          "recall": 0.9076,
+          "f1": 0.9397,
+          "support": 249
+        },
+        "5": {
+          "name": "Water",
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          74,
+          13,
+          7,
+          0,
+          1
+        ],
+        [
+          13,
+          46,
+          13,
+          0,
+          0
+        ],
+        [
+          10,
+          7,
+          3,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          23,
+          226,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "knn": {
+      "accuracy": 0.8625,
+      "precision_macro": 0.6738,
+      "recall_macro": 0.7033,
+      "macro_f1": 0.679,
+      "weighted_f1": 0.835,
+      "cohen_kappa": 0.7724,
+      "per_class": {
+        "1": {
+          "name": "Built-up",
+          "precision": 0.7154,
+          "recall": 0.9789,
+          "f1": 0.8267,
+          "support": 95
+        },
+        "2": {
+          "name": "Road",
+          "precision": 0.7959,
+          "recall": 0.5417,
+          "f1": 0.6446,
+          "support": 72
+        },
+        "3": {
+          "name": "Railway",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 26
+        },
+        "4": {
+          "name": "Vegetation/Open Area",
+          "precision": 0.9575,
+          "recall": 0.996,
+          "f1": 0.9764,
+          "support": 249
+        },
+        "5": {
+          "name": "Water",
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          93,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          26,
+          39,
+          2,
+          5,
+          0
+        ],
+        [
+          11,
+          9,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          248,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "feature_importance": {
+    "B02": 0.0863,
+    "B03": 0.0674,
+    "B04": 0.0931,
+    "B08": 0.0998,
+    "NDVI": 0.2313,
+    "NDWI": 0.2018,
+    "NDBI": 0.2202
+  },
+  "dataset_quality": {
+    "rows": 4519,
+    "class_counts": {
+      "Built-up": 960,
+      "Road": 394,
+      "Railway": 197,
+      "Vegetation/Open Area": 1745,
+      "Water": 1223
+    },
+    "spatial_groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "feature_ranges": {
+      "B02": {
+        "min": 9.999999747378752e-05,
+        "max": 0.39079999923706055,
+        "mean": 0.0528,
+        "std": 0.0308
+      },
+      "B03": {
+        "min": 0.010999999940395355,
+        "max": 0.4471000134944916,
+        "mean": 0.0726,
+        "std": 0.0325
+      },
+      "B04": {
+        "min": 0.005100000184029341,
+        "max": 0.49639999866485596,
+        "mean": 0.0748,
+        "std": 0.0419
+      },
+      "B08": {
+        "min": 0.004399999976158142,
+        "max": 0.5752999782562256,
+        "mean": 0.1316,
+        "std": 0.0835
+      },
+      "NDVI": {
+        "min": -0.7362045049667358,
+        "max": 0.9624584913253784,
+        "mean": 0.1484,
+        "std": 0.4312
+      },
+      "NDWI": {
+        "min": -0.8682170510292053,
+        "max": 0.7933884859085083,
+        "mean": -0.1541,
+        "std": 0.4547
+      },
+      "NDBI": {
+        "min": -0.9624584913253784,
+        "max": 0.7362045049667358,
+        "mean": -0.1484,
+        "std": 0.4312
+      }
+    },
+    "duplicate_coordinates": 0,
+    "scenes": [
+      "S2A_42QZG_20250101_0_L2A",
+      "S2B_43QBB_20250106_0_L2A"
+    ],
+    "label_sources": {
+      "weak_label_rule_spectral_index": 3769,
+      "weak_label_rule_osm_buffer": 750
+    },
+    "label_is_verified": false,
+    "warnings": []
+  },
+  "dataset_provenance": {
+    "dataset_version": "utrace_weaklabel_v2",
+    "created": "2026-12-12",
+    "source": "COPERNICUS/S2_SR_HARMONIZED equivalents via AWS earth-search STAC",
+    "period": [
+      "2025-01-01",
+      "2025-03-31"
+    ],
+    "features": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "NDVI",
+      "NDWI",
+      "NDBI"
+    ],
+    "class_mapping": {
+      "1": "Built-up",
+      "2": "Road",
+      "3": "Railway",
+      "4": "Vegetation/Open Area",
+      "5": "Water"
+    },
+    "labeling_rule": "rail_buffer(22m) > road_buffer(18m) AND not_vegetation_or_water > NDWI>0.10 Water > NDVI>0.35&NDBI<0 Vegetation > NDBI>0 or NDVI<0.15 Built-up > else ambiguous/excluded",
+    "total_samples": 4519,
+    "class_counts": {
+      "Built-up": 960,
+      "Road": 394,
+      "Water": 1223,
+      "Railway": 197,
+      "Vegetation/Open Area": 1745
+    },
+    "areas": [
+      {
+        "group": 0,
+        "name": "dense_urban_dadar",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 1,
+        "name": "dense_urban_bandra",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 2,
+        "name": "port_industrial",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 3,
+        "name": "suburban_andehri",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 4,
+        "name": "green_airoli",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 5,
+        "name": "coastal_water",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 6,
+        "name": "marshland_thanekh",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 7,
+        "name": "airport_open",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 8,
+        "name": "slum_dharavi",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 9,
+        "name": "suburb_powai",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 10,
+        "name": "harbour_water",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": false
+      },
+      {
+        "group": 11,
+        "name": "thane_creek_water",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 12,
+        "name": "central_rail_corridor",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 13,
+        "name": "western_rail_corridor",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 14,
+        "name": "suburb_ghatkopar",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 15,
+        "name": "industrial_wadala",
+        "status": "ok",
+        "scene": "S2A_42QZG_20250101_0_L2A",
+        "acquired_at": "2025-01-01T05:53:42.420000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 16,
+        "name": "mangrove_navi",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      },
+      {
+        "group": 17,
+        "name": "open_land_aarey",
+        "status": "ok",
+        "scene": "S2B_43QBB_20250106_0_L2A",
+        "acquired_at": "2025-01-06T05:53:41.120000Z",
+        "samples": 320,
+        "valid_fraction": 1.0,
+        "osm_available": true
+      }
+    ],
+    "osm_reference": {
+      "road": 4520,
+      "rail": 928,
+      "areas_with_osm": 17
+    },
+    "is_verified_truth": false,
+    "limitations": [
+      "Labels are weak-label proxies, not field-verified ground truth.",
+      "Road/Railway labels depend on OSM centreline buffers; OSM coverage in dense Mumbai is incomplete.",
+      "10 m Sentinel-2 pixels mix land covers at boundaries; mixed pixels inflate label noise.",
+      "Spatial splits are required for honest metrics; random pixel splits leak."
+    ]
+  },
+  "disclaimer": "Metrics are measured against WEAK-LABEL PROXY labels, not field-verified truth. They indicate internal consistency and relative model ranking only."
+}

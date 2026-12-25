@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: utrace-postgis
+    environment:
+      POSTGRES_DB: bmc_encroachment
+      POSTGRES_USER: postgres
+      # Local-development password only. Set the same value in backend/.env.
+      POSTGRES_PASSWORD: utrace_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - utrace-postgis-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bmc_encroachment"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  utrace-postgis-data:

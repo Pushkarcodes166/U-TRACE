@@ -1,0 +1,148 @@
+{
+  "dataset_version": "utrace_weaklabel_v1",
+  "created": "2026-12-12",
+  "source": "COPERNICUS/S2_SR_HARMONIZED equivalents via AWS earth-search STAC",
+  "period": [
+    "2025-01-01",
+    "2025-03-31"
+  ],
+  "features": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "NDVI",
+    "NDWI",
+    "NDBI"
+  ],
+  "class_mapping": {
+    "1": "Built-up",
+    "2": "Road",
+    "3": "Railway",
+    "4": "Vegetation/Open Area",
+    "5": "Water"
+  },
+  "labeling_rule": "rail_buffer(25m) > road_buffer(12m) > NDWI>0.10 Water > NDVI>0.35&NDBI<0 Vegetation > NDBI>0 or NDVI<0.15 Built-up > else ambiguous/excluded",
+  "total_samples": 2287,
+  "class_counts": {
+    "Built-up": 523,
+    "Railway": 137,
+    "Vegetation/Open Area": 771,
+    "Road": 238,
+    "Water": 618
+  },
+  "areas": [
+    {
+      "group": 0,
+      "name": "dense_urban_dadar",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 1,
+      "name": "dense_urban_bandra",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 2,
+      "name": "port_industrial",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 3,
+      "name": "suburban_andehri",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 4,
+      "name": "green_airoli",
+      "status": "ok",
+      "scene": "S2B_43QBB_20250106_0_L2A",
+      "acquired_at": "2025-01-06T05:53:41.120000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 5,
+      "name": "coastal_water",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 6,
+      "name": "marshland_thanekh",
+      "status": "ok",
+      "scene": "S2B_43QBB_20250106_0_L2A",
+      "acquired_at": "2025-01-06T05:53:41.120000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 7,
+      "name": "airport_open",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 8,
+      "name": "slum_dharavi",
+      "status": "ok",
+      "scene": "S2A_42QZG_20250101_0_L2A",
+      "acquired_at": "2025-01-01T05:53:42.420000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    },
+    {
+      "group": 9,
+      "name": "suburb_powai",
+      "status": "ok",
+      "scene": "S2B_43QBB_20250106_0_L2A",
+      "acquired_at": "2025-01-06T05:53:41.120000Z",
+      "samples": 300,
+      "valid_fraction": 1.0,
+      "osm_available": true
+    }
+  ],
+  "osm_reference": {
+    "road": 2893,
+    "rail": 574,
+    "areas_with_osm": 10
+  },
+  "is_verified_truth": false,
+  "limitations": [
+    "Labels are weak-label proxies, not field-verified ground truth.",
+    "Road/Railway labels depend on OSM centreline buffers; OSM coverage in dense Mumbai is incomplete.",
+    "10 m Sentinel-2 pixels mix land covers at boundaries; mixed pixels inflate label noise.",
+    "Spatial splits are required for honest metrics; random pixel splits leak."
+  ]
+}

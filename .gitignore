@@ -1,0 +1,23 @@
+# Local credentials/configuration
+**/.env
+!**/.env.example
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# Node / build output
+**/node_modules/
+**/dist/
+**/coverage/
+
+# Runtime data and generated outputs
+backend/data/cache/
+backend/data/dumps/
+backend/artifacts/reports/
+*.dump
+*.log
+.DS_Store
+Thumbs.db

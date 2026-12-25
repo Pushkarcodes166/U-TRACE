@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-ink-900 text-slate-200 font-sans antialiased;
+  }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: #0b1220; }
+  ::-webkit-scrollbar-thumb { background: #2a3a52; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3b4d68; }
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-800 border border-white/5 rounded-lg;
+  }
+  .card-pad { @apply p-4; }
+  .kpi { @apply bg-ink-800 border border-white/5 rounded-lg p-4 flex flex-col gap-1; }
+  .kpi-label { @apply text-[11px] uppercase tracking-wider text-slate2-400 font-medium; }
+  .kpi-value { @apply text-2xl font-semibold text-white tabular-nums; }
+  .kpi-sub { @apply text-[11px] text-slate2-400; }
+
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-medium
+           border border-white/10 text-slate-200 hover:bg-white/5 transition-colors
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent hover:bg-accent-600 border-accent/40 text-white;
+  }
+  .btn-sm { @apply px-2 py-1 text-[12px]; }
+
+  .input {
+    @apply w-full bg-ink-700 border border-white/10 rounded-md px-3 py-1.5 text-[13px]
+           text-slate-100 placeholder-slate2-400 focus:outline-none focus:border-accent/60;
+  }
+  .label { @apply block text-[11px] uppercase tracking-wider text-slate2-400 mb-1 font-medium; }
+
+  .table { @apply w-full text-[12.5px] border-collapse; }
+  .table th {
+    @apply text-left font-semibold text-slate2-300 uppercase tracking-wide text-[10.5px]
+           py-2 px-2.5 border-b border-white/10 sticky top-0 bg-ink-800 z-10;
+  }
+  .table td { @apply py-2 px-2.5 border-b border-white/5 align-top; }
+  .table tbody tr:hover { @apply bg-white/[0.03]; }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px]
+           font-semibold uppercase tracking-wide border;
+  }
+  .badge-green { @apply badge bg-emerald-500/10 text-emerald-300 border-emerald-500/30; }
+  .badge-amber { @apply badge bg-amber-500/10 text-amber-300 border-amber-500/30; }
+  .badge-red   { @apply badge bg-red-500/10 text-red-300 border-red-500/30; }
+  .badge-blue  { @apply badge bg-sky-500/10 text-sky-300 border-sky-500/30; }
+  .badge-grey  { @apply badge bg-white/5 text-slate2-300 border-white/10; }
+  .badge-purple{ @apply badge bg-violet-500/10 text-violet-300 border-violet-500/30; }
+
+  .section-title { @apply text-[15px] font-semibold text-white mb-3 flex items-center gap-2; }
+  .hint { @apply text-[11.5px] text-slate2-400 leading-relaxed; }
+  .demo-banner {
+    @apply text-[11px] px-2.5 py-1 rounded border border-amber-500/40
+           bg-amber-500/10 text-amber-200 font-medium;
+  }
+  .mono { @apply font-mono text-[11.5px]; }
+}
+
+/* Leaflet dark-theme corrections */
+.leaflet-container { background: #0e1726; font-family: inherit; }
+.leaflet-control-attribution {
+  background: rgba(11,18,32,.82) !important; color: #8a97ab !important; font-size: 10px !important;
+}
+.leaflet-control-attribution a { color: #aab6c8 !important; }
+.leaflet-bar a {
+  background: #111a2b !important; color: #cbd5e1 !important; border-color: #243247 !important;
+}
+.leaflet-bar a:hover { background: #1a2537 !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: #111a2b !important; color: #e2e8f0 !important;
+  border: 1px solid rgba(255,255,255,.1) !important;
+}
+.leaflet-popup-content { font-size: 12px; margin: 8px 10px; }
+.leaflet-tooltip {
+  background: #111a2b !important; border: 1px solid rgba(255,255,255,.12) !important;
+  color: #e2e8f0 !important; font-size: 11px !important; box-shadow: none !important;
+}
+
+/* Dark basemap derived from OpenStreetMap raster tiles. This keeps the basemap
+   keyless while remaining readable underneath the analysis overlays. */
+.basemap-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
+}
